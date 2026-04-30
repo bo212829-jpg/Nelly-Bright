@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHTER LMS PRO</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0b1220;
+    color:white;
+}
+
+/* LOGIN */
+.login{
+    width:320px;
+    margin:120px auto;
+    background:#111827;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+input, select{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    background:#38bdf8;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:none;
+    grid-template-columns:220px 1fr;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    background:#111827;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#38bdf8;
+}
+
+.menu{
+    margin-top:20px;
+}
+
+.menu div{
+    padding:10px;
+    margin:10px 0;
+    background:#1f2937;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.menu div:hover{
+    background:#334155;
+}
+
+/* MAIN */
+.main{
+    padding:20px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#111827;
+    padding:15px;
+    border-radius:10px;
+}
+
+/* QUIZ */
+.quiz{
+    margin-top:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:10px;
+}
+
+.hidden{display:none;}
+
+.stat{
+    font-size:20px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginBox">
+    <h2>BRIGHTER LMS LOGIN</h2>
+
+    <input type="text" id="user" placeholder="Username">
+
+    <select id="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>BRIGHTER</h2>
+
+        <div class="menu">
+            <div onclick="show('home')">Dashboard</div>
+            <div onclick="show('lessons')">Lessons</div>
+            <div onclick="show('quiz')">Quiz</div>
+            <div onclick="logout()">Logout</div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- HOME -->
+        <div id="home">
+            <h2>Welcome, <span id="name"></span></h2>
+
+            <div class="card-grid">
+                <div class="card">Students<br><span class="stat">150</span></div>
+                <div class="card">Teachers<br><span class="stat">12</span></div>
+                <div class="card">Lessons<br><span class="stat">45</span></div>
+                <div class="card">Quizzes<br><span class="stat">8</span></div>
+            </div>
+        </div>
+
+        <!-- LESSONS -->
+        <div id="lessons" class="hidden">
+            <h2>Lessons Module</h2>
+
+            <div class="card">
+                <h3>Mathematics</h3>
+                <p>Algebra, Geometry, Fractions</p>
+            </div>
+
+            <div class="card">
+                <h3>Science</h3>
+                <p>Cells, Energy, Matter</p>
+            </div>
+
+            <div class="card">
+                <h3>ICT</h3>
+                <p>Computers, Internet, Programming</p>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="hidden quiz">
+            <h2>Interactive Quiz</h2>
+
+            <p>What is 10 + 5?</p>
+
+            <button onclick="answer(10)">10</button>
+            <button onclick="answer(15)">15</button>
+            <button onclick="answer(20)">20</button>
+
+            <p id="result"></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// LOGIN SYSTEM (LOCAL STORAGE)
+function login(){
+    let user = document.getElementById("user").value;
+    let role = document.getElementById("role").value;
+
+    if(user === ""){
+        alert("Enter username");
+        return;
+    }
+
+    localStorage.setItem("user", user);
+    localStorage.setItem("role", role);
+
+    loadDashboard();
+}
+
+function loadDashboard(){
+    let user = localStorage.getItem("user");
+    let role = localStorage.getItem("role");
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="grid";
+
+    document.getElementById("name").innerText = user + " (" + role + ")";
+}
+
+function logout(){
+    localStorage.clear();
+    location.reload();
+}
+
+// NAVIGATION SYSTEM
+function show(page){
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("lessons").classList.add("hidden");
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+// QUIZ SYSTEM
+function answer(val){
+    if(val === 15){
+        document.getElementById("result").innerHTML = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Wrong answer";
+    }
+}
+
+// AUTO LOGIN IF EXISTS
+if(localStorage.getItem("user")){
+    loadDashboard();
+}
+
+</script>
+
+</body>
+</html>
